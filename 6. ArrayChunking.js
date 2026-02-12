@@ -12,3 +12,15 @@ function ArrayChunking1(array, size) {
 
   return chunked;
 }
+
+function ArrayChunking2(array, size) {
+  const chunked = [];
+  let index = 0;
+
+  while (index < array.length) {
+    chunked.push(array.slice(index, index + size));
+    index += size;
+  }
+
+  return chunked;
+}

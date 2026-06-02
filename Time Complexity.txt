@@ -1,0 +1,42 @@
+Runtime Complexity:
+-> describes how performant an algorithm is
+-> how much more processing power/time is required to run this algorithm if we 
+   increase the number of inputs
+-> linear runtime - one to one relation between the number of inputs and the amount
+   of work we had to do to process it
+-> n^2 runtime / quadratic runtime 
+
+
+Runtimes:
+-> Constant Time 1: no matter how many elements we are working with, the algorithm will always take
+   the same amount of time
+-> Logarithmic Time log(n): if doubling the number of elements we are iterating over does not double
+   the amount of work. assume that searching operations are log(n) 
+-> Linear Time n: iterating through all elements in a collection of data. if we see a for loop 
+   spanning from 0 to array.length, we probably have linear runtime
+-> Quasilinear Time nlog(n): if doubling the number of elements we are iterating over does not double
+   the amount of work. assume that sorting operations are nlog(n) 
+-> Quadratic Time n^2: every element in a collection has to be compared with all other element.
+   the handshake problem
+-> Exponential Time 2^n: if we add one element to the collection, the processing power required doubles
+
+
+Big-O notation:
+-> another way to refer to the runtime complexity
+-> O(n) - Linear
+-> O(1) - Constant
+-> O(n^2) - Quadratic
+
+
+Identifying Runtime Complexity:
+-> Iterating with a for loop through a single collection - probably O(n)
+-> Iterating through half a collection - still O(n), there are no constants in runtime
+-> Iterating through two different collections with separate for loops - O(m + n)
+-> Two nested for loops iterating over the same collection - O(n^2)
+-> Two nested for loops iterating over different collections - O(m*n)
+-> Sorting - O(nlog(n))
+-> Searching in a sorted array - O(log(n))
+
+
+Space Complexity:
+-> how much more memory is required if we increase the number of inputs

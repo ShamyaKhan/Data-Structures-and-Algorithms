@@ -6,4 +6,29 @@ function Fibonacci1(n) {
   return result[n];
 }
 
-console.log(Fibonacci1(3));
+function Fibonacci2(n) {
+  // Exponential time complexity
+  // The function is called many times with identical arguments
+  if (n < 2) {
+    return n;
+  }
+  return Fib(n - 1) + Fib(n - 2);
+}
+
+function Memoize(fn) {
+  const cache = {};
+  return function (...args) {
+    if (cache[args]) {
+      return cache[args];
+    }
+    const result = fn.apply(this, args);
+    cache[args] = result;
+    return result;
+  };
+}
+
+const Fib = Memoize(Fibonacci2);
+
+// function.apply(thisArg, argsArray);
+
+console.log(Fib(5));

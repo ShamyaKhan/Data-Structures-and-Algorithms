@@ -40,3 +40,19 @@ Identifying Runtime Complexity:
 
 Space Complexity:
 -> how much more memory is required if we increase the number of inputs
+
+
+Memoization:
+-> store the argument of each function call with result
+-> if the function is called again with same argument, return the precomputed result
+-> slow fib function -> Memoizer -> fast memoized fib function
+
+
+
+Data Structures:
+-> all about runtime complexity
+-> ways of organizing information with optimal runtime complexity for adding, editing or removing records
+
+
+Queue:
+-> like a container where records enter on one end and exit on the other

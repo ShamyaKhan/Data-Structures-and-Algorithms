@@ -17,4 +17,24 @@ class Tree {
   constructor() {
     this.root = null;
   }
+
+  breadthFirstTraverse(fn) {
+    const array = [this.root];
+
+    while (array.length) {
+      const node = array.shift();
+      array.push(...node.children);
+      fn(node);
+    }
+  }
+
+  depthFirstTraverse(fn) {
+    const array = [this.root];
+
+    while (array.length) {
+      const node = array.shift();
+      array.unshift(...node.children);
+      fn(node);
+    }
+  }
 }

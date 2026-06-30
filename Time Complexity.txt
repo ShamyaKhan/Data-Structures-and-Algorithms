@@ -8,17 +8,18 @@ Runtime Complexity:
 
 
 Runtimes:
--> Constant Time 1: no matter how many elements we are working with, the algorithm will always take
-   the same amount of time
--> Logarithmic Time log(n): if doubling the number of elements we are iterating over does not double
-   the amount of work. assume that searching operations are log(n) 
+-> Constant Time 1: no matter how many elements we are working with, the algorithm will always 
+   take the same amount of time
+-> Logarithmic Time log(n): if doubling the number of elements we are iterating over does not
+   double the amount of work. assume that searching operations are log(n) 
 -> Linear Time n: iterating through all elements in a collection of data. if we see a for loop 
    spanning from 0 to array.length, we probably have linear runtime
--> Quasilinear Time nlog(n): if doubling the number of elements we are iterating over does not double
-   the amount of work. assume that sorting operations are nlog(n) 
+-> Quasilinear Time nlog(n): if doubling the number of elements we are iterating over does not 
+   double the amount of work. assume that sorting operations are nlog(n) 
 -> Quadratic Time n^2: every element in a collection has to be compared with all other element.
    the handshake problem
--> Exponential Time 2^n: if we add one element to the collection, the processing power required doubles
+-> Exponential Time 2^n: if we add one element to the collection, the processing power required 
+   doubles
 
 
 Big-O notation:
@@ -51,8 +52,57 @@ Memoization:
 
 Data Structures:
 -> all about runtime complexity
--> ways of organizing information with optimal runtime complexity for adding, editing or removing records
+-> ways of organizing information with optimal runtime complexity for adding, editing 
+   or removing records
 
 
 Queue:
 -> like a container where records enter on one end and exit on the other
+
+
+How would you design Twitter?
+-> no right answer
+-> every interviewer will expect a different answer
+-> focus is usually on the data model
+-> don't mention specific technologies
+-> draw stuff
+-> talk
+
+strategy:
+-> identify two or more core features
+-> possible implementation
+-> address difficulties
+-> solutions for scaling
+
+challengess:
+-> what does a tweet look like in database
+-> how to make the #topic and @mention systems
+-> how to implement retweets
+-> how to show interesting tweet at the top of feed page
+
+scaling for users:
+-> caching data/request from the database
+-> deployment options / server architecture
+-> for a particular user, when they first come to our server, we will get a list of tweets 
+   our of database and run some expensive algorithm on server to calculate his feed, like 
+   top ten tweets. We can send those tweets and simultaneously store in some memory like 
+   cache memory or redis. When the user comes back the next time, we can pull out those 
+   tweets instead of calculating again 
+
+
+deployment architecture:          user
+                                    |
+                                    |
+                              load balancer
+                                    |
+                          __________|____________
+                          |         |           | 
+                       server     server      server
+                          |         |           |
+
+                                 database
+
+
+-> load balancer will randomly assign the request to any of the identical server
+-> it is an example of horizontal scaling
+                    
